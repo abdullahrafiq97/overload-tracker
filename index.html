@@ -212,7 +212,7 @@ function defaultMeta(name){
   if(COMPOUND.test(name)){m.lo=8;m.hi=12;}
   if(/pullup/i.test(name)){m.lo=6;m.hi=10;}
   if(/calf/i.test(name)){m.lo=12;m.hi=20;}
-  if(CORE.test(name)){m.lo=12;m.hi=20;}
+  if(CORE.test(name)){ if(/leg raise|plank|dead bug|bird dog/i.test(name)){m.lo=12;m.hi=20;} else {m.lo=10;m.hi=15;} }
   if(BIGJUMP.test(name)) m.inc=10;
   if(/single arm tricep/i.test(name)) m.inc=2.5;
   if(/hanging leg raise|plank/i.test(name)) m.inc=0;
@@ -356,7 +356,7 @@ function target(name,excludeId){
   }
   if(hit) return {kind:"reps",w:w,reps:m.hi+2,last:last,stuck:stuck,text:"You hit "+m.hi+" on every set. Go for "+(m.hi+2)+", or slow the lowering to 3 seconds."};
   var aim=Math.min(m.hi,minR+1);
-  var t2="Stay at "+fmtW(w)+". Your lowest set last time was "+minR+". Beat it: aim for "+aim+" on every set, last set 1 rep short of failure.";
+  var t2=(m.inc===0||w===0?"Bodyweight.":"Stay at "+fmtW(w)+".")+" Your lowest set last time was "+minR+". Beat it: aim for "+aim+" on every set, last set 1 rep short of failure.";
   if(stuck&&stuck.sessions>=4) t2="Stuck at "+fmtW(w)+" × "+minR+" for "+stuck.sessions+" sessions. Today: same weight, 3-second lowering on every rep, last set to failure. Next time try "+fmtW(m.assisted?w-m.inc:w+m.inc)+".";
   return {kind:"reps",w:w,reps:aim,last:last,stuck:stuck,text:t2};
 }
