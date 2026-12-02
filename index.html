@@ -213,6 +213,8 @@ function defaultMeta(name){
   if(/pullup/i.test(name)){m.lo=6;m.hi=10;}
   if(/calf/i.test(name)){m.lo=12;m.hi=20;}
   if(CORE.test(name)){ if(/leg raise|plank|dead bug|bird dog/i.test(name)){m.lo=12;m.hi=20;} else {m.lo=10;m.hi=15;} }
+  if(/leg extension/i.test(name)){m.lo=10;m.hi=12;}
+  if(/leg curl/i.test(name)){m.lo=8;m.hi=12;}
   if(BIGJUMP.test(name)) m.inc=10;
   if(/single arm tricep/i.test(name)) m.inc=2.5;
   if(/hanging leg raise|plank/i.test(name)) m.inc=0;
